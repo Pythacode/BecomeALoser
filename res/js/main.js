@@ -82,7 +82,6 @@ form.addEventListener('submit', async function (event) {
   if (errorList.innerHTML != "") {
     error.style.display = "block";
   } else {
-    umami.event('Send message')
     form.submit();
   }
 
