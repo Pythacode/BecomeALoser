@@ -148,10 +148,9 @@ function json(int $code, array $data): void {
 // Umami analyse
 
 function get_umami_integrate_code() {
-    return ?>
-        <script defer src="https://statistiques.nathanaelle.org/recorder.js" data-website-id="26a9472b-9f1b-48a8-bd07-f5fd798e4da2"></script>'
-        <script defer src="https://statistiques.nathanaelle.org/script.js" data-website-id="26a9472b-9f1b-48a8-bd07-f5fd798e4da2"></script>
-    <?php
+    return '
+        <script defer src="https://statistiques.nathanaelle.org/recorder.js" data-website-id="26a9472b-9f1b-48a8-bd07-f5fd798e4da2"></script>
+        <script defer src="https://statistiques.nathanaelle.org/script.js" data-website-id="26a9472b-9f1b-48a8-bd07-f5fd798e4da2"></script>';
 }
 
 ?>
