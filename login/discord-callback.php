@@ -67,8 +67,8 @@ if ($user) {
     $_SESSION['id'] = $user["id"];
     $_SESSION['mail'] = $user["email"];
     $_SESSION['username'] = $user["username"];
-    $_SESSION['admin'] = $user["admin"];
-    $_SESSION['news'] = $user["news"];
+    $_SESSION['method'] = $user["method"];
+    $_SESSION['umami_consent'] = $user["umami_consent"];
 } else {
     header('Location: /become-a-looser/');
 }

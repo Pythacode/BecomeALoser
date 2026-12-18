@@ -5,7 +5,7 @@ function new_api_key() {
     fetch('/api-publique/new_api_key.php')
     .then(response => response.json())
     .then(data => {
-        console.log('JSON reçu:', data);
+        api_key.style.display = 'block'
         api_key.innerText = data['api_key']
     })
     .catch(error => {

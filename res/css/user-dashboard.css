@@ -1,0 +1,207 @@
+header h1 {
+    margin-bottom: 0;
+}
+
+main {
+    height: 100%;
+    display: flex;
+    margin: 20px;
+    width: 90%;
+}
+
+div.nav {
+    padding: 5px;
+    border-right: 1px solid white;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-width: fit-content;
+    
+    & ul {
+        gap: 5px;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        min-width: fit-content;
+    
+        
+        & li::marker {
+            content: none;
+        }
+
+        & li {
+            padding: 10px;
+            transition-duration: 500ms;
+            border-radius: 10px;
+            height: 40px;
+            box-sizing: border-box;
+        }
+
+        & li:hover,
+        & li:focus-visible {
+            background-color: var(--background-color-secondary);
+            cursor: pointer;
+            outline: none;
+        }
+
+        & a {
+            text-decoration: none;
+        }
+    }
+
+    & div.sep {
+        height: 100%;
+    }
+}
+
+#section {
+    position: relative;
+}
+
+#section::before {
+    content: "";
+    height: 20px;
+    background-color: #7400ff;
+    width: 5px;
+    position: absolute;
+    top: calc(
+        calc(var(--active-id) * 45px) +
+        10px
+    );
+    border-radius: 8px;
+    transition: top .3s ease-in-out;
+}
+
+#content {
+    width: 100%;
+    padding: 10px;
+}
+
+.undev {
+    position: relative;
+}
+
+.undev::before {
+    content: "Vous ne pouvez pas effectuer cette action, je ne l'ai pas encore codé. Pour la modifier, envoyez un mail à contact@nathanaelle.org";
+    font-size: 0.7rem;
+    background-color: var(--background-color-secondary);
+    padding: 5px;
+    border-radius: 5px;
+    position: absolute;
+    top: -50px;
+    transition-duration: 500ms;
+    opacity: 0;
+    pointer-events: none;
+    max-width: 25%;
+}
+
+.undev:has(a:hover)::before {
+    opacity: 1;
+}
+
+@property --start {
+  syntax: '<percentage>';
+  initial-value: 0%;
+  inherits: false;
+}
+
+input.wait {
+    border-bottom-color: transparent;
+    background:
+        linear-gradient(var(--background-color), var(--background-color)) padding-box,
+        linear-gradient(45deg, gray calc(var(--start) - 10%), white var(--start), gray calc(var(--start) + 10%)) border-box;
+    animation: load 5s ease-in-out infinite;
+}
+
+@keyframes load {
+    from {
+        --start: 0%;
+    }
+    50% {
+        --start: 100%;
+    }
+    to {
+        --start: 0%;
+    }
+}
+
+input:disabled:hover {
+    background-color: initial;
+    cursor: not-allowed;
+}
+
+#content > div {
+    display: flex;
+    flex-direction: column;
+}
+
+.apiDoc {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-around;
+}
+
+hr {
+    width: 100%;
+}
+
+#api-key {
+    width: fit-content;
+}
+
+#notifs {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.notif {
+    background-color: var(--foreground);
+    height: 100px;
+    min-width: 250px;
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    transition: height .5s ease-in-out;
+    position: relative;
+
+    & div.border{
+        width: 5px;
+        height: 100%;
+    }
+
+    &.notif-error div.border,
+    &.notif-error div.progressBar {
+        background-color: red;
+    }
+
+    &.notif-succes div.border, 
+    &.notif-succes div.progressBar {
+        background-color: green;
+    }
+
+    & div.notif-content {
+        padding-left: 10px;
+    }
+
+    & div.progressBar {
+        background-color: #7400ff;
+        height: 2px;
+        width: 100%;
+        position: absolute;
+        bottom: 0;
+        animation: timer 5s linear;
+    }
+}
+
+@keyframes timer {
+    from {
+        width: 100%;
+    }
+    to {
+        width: 0%;
+    }
+}
