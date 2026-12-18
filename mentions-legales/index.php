@@ -54,7 +54,7 @@
 
                 <section>
                     <h2>Mesure d'audience</h2>
-                    Ce site utilise <a href="https://umami.is" target="_blank">Umami</a>, un outil de mesure d'audience open source respectueux de la vie privée. Umami ne collecte aucune donnée personnelle, n'utilise pas de cookies, et les données sont hébergées sur nos propres serveurs (<a href="https://statistiques.nathanaelle.org">statistiques.nathanaelle.org</a>). Aucun consentement n'est requis conformément aux recommandations de la CNIL.
+                    Ce site utilise <a href="https://umami.is" target="_blank">Umami</a>, un outil de mesure d'audience open source respectueux de la vie privée. Umami ne collecte aucune donnée personnelle, n'utilise pas de cookies, et les données sont hébergées sur nos propres serveurs (<a href="https://statistiques.nathanaelle.org">statistiques.nathanaelle.org</a>). Lorsque vous êtes connecté, un identifiant unique est associé à vos visites afin de relier votre activité de navigation à votre compte ; cet identifiant ne permet pas de vous identifier nominativement en dehors de notre service. Aucun consentement n'est requis conformément aux recommandations de la CNIL. Vous pouvez vous opposer à cette mesure d'audience à tout moment depuis vos <a href="http://lostme.localhost/account/#personal-info">paramètres</a>.
                 </section>
 
                 <section>
