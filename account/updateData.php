@@ -63,11 +63,11 @@ function updateMail(array $data, mysqli $conn) {
 }
 
 function updateUmami(array $data, mysqli $conn) {
-    $umami_consent = $data['umami_consent'];
+    $umami_consent = $data['umami_consent'] ? 1 : 0;
     $id = $_SESSION['id'];
 
     $stmt = $conn->prepare("UPDATE `users` SET `umami_consent`=? WHERE id=?");
-    $stmt->bind_param("si", $umami_consent, $id);
+    $stmt->bind_param("ii", $umami_consent, $id);
 
     header('Content-Type: application/json');
 
