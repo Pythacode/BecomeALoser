@@ -1,8 +1,8 @@
-const header = document.getElementsByTagName('header')[0]
+const nav = document.querySelector('nav')
 const path = window.location.pathname;
 
-const links = ["/", "/become-a-loser/", "/mentions-legales/", "/api-publique/"];
-const tag = ["Accueil", "Become a loser", "Mentions légales", "API publique"]
+const links = ["/", "/become-a-loser/", "/mentions-legales/", "/user/"];
+const tag = ["Accueil", "Become a loser", "Mentions légales", "Mon compte"]
 
 links.forEach((url, index) => {
   link = document.createElement('a')
@@ -12,5 +12,5 @@ links.forEach((url, index) => {
   }
   link.href = url
   link.innerText = tag[index]
-  header.appendChild(link)
+  nav.appendChild(link)
 });
