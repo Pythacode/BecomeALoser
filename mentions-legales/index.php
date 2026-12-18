@@ -9,7 +9,7 @@
         <title>Mentions légales | Lost me</title>
     </head>
     <body>
-        <?php include $_SERVER['DOCUMENT_ROOT'] . "/res/html/nav.html"; ?>
+        <?php include $_SERVER['DOCUMENT_ROOT'] . "/res/php/nav.php"; ?>
         <main>
             <article>
                 <h1>Mentions légales — Lostme</h1>
