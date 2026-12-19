@@ -27,7 +27,7 @@ SET time_zone = "+00:00";
 -- Structure de la table `api_requests`
 --
 
-CREATE TABLE `api_requests` (
+CREATE TABLE IF NOT EXISTS `api_requests` (
   `id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
   `date` datetime NOT NULL DEFAULT current_timestamp(),
@@ -41,7 +41,7 @@ CREATE TABLE `api_requests` (
 -- Structure de la table `requetes`
 --
 
-CREATE TABLE `requetes` (
+CREATE TABLE IF NOT EXISTS `requetes` (
   `id` int(11) NOT NULL,
   `created_at` datetime NOT NULL,
   `IP` text NOT NULL,
@@ -56,7 +56,7 @@ CREATE TABLE `requetes` (
 -- Structure de la table `users`
 --
 
-CREATE TABLE `users` (
+CREATE TABLE IF NOT EXISTS `users` (
   `id` int(11) NOT NULL,
   `username` text NOT NULL,
   `password` text NOT NULL,
