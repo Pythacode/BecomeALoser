@@ -7,6 +7,11 @@ function fatal_error($message) {
     exit();
 }
 
+if (isset($_SESSION['id'])) {
+    header("Location: /logout/");
+    exit;
+}
+
 if ($_SERVER["REQUEST_METHOD"] == "GET") {
     include 'index.html';
 }
