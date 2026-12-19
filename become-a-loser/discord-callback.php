@@ -7,7 +7,13 @@ if (!isset($_GET["code"])) {
     die("Code manquant");
 }
 
+if (!isset($_SESSION['discord_state']) || !isset($_GET['state']) || $_GET['state'] !== $_SESSION['discord_state']) {
+    die("Erreur : State invalide (CSRF). <a href='/'>Retour à l'accueil</a>");
+}
+
 $code = $_GET["code"];
+
+$redirectUri = "https://" . $_SERVER['HTTP_HOST'] . "/become-a-loser/discord-callback.php";
 
 $data = [
     "client_id" => $clientId,
@@ -28,6 +34,8 @@ curl_close($ch);
 
 $token = json_decode($response, true)["access_token"] ?? null;
 if (!$token) {
+    error_log(json_decode($response, true));
+    error_log($curlError);
     die("Erreur OAuth");
 }
 
@@ -43,7 +51,6 @@ curl_close($ch);
 $discordId = $user["id"];
 $username = $user["global_name"] ?? $user["username"];
 $email = $user["email"] ?? "";
-$state = $_GET['state'];
 
 // Vérifier la connexion
 if ($conn->connect_error) {
@@ -71,8 +78,18 @@ curl_close($ch);
 $channel = json_decode($response, true);
 $channelId = $channel["id"];
 
-$stmt = $conn->prepare("UPDATE `users` SET username = ?, email = ?, confirm = 1, discordID = ?, channelID=? WHERE id = ?");
-$stmt->bind_param("ssssi", $username, $email, $discordId, $channelId, $state);
+// Vérifier si le nom existe déjà
+$stmt = $conn->prepare("SELECT id FROM users WHERE username = ?");
+$stmt->bind_param("s", $username);
+$stmt->execute();
+$stmt->store_result();
+
+if ($stmt->num_rows > 0) {
+    $username . '-1';
+}
+
+$stmt = $conn->prepare("INSERT INTO `users` (`username`, `email`, `method`, `discordID`, `channelID`) VALUES  (?, ?, 'discord', ?, ?)");
+$stmt->bind_param("ssii", $username, $email, $discordId, $channelId);
 $stmt->execute();
 
 $stmt->close();
@@ -99,10 +116,4 @@ $response = curl_exec($ch);
 $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 curl_close($ch);
 
-$message = 'Votre inscription à été prise en compte, cependant, en raison des restrictions de Discord, vous devrez peut être installer mon bot via le lien ci-dessous avant qu\'il puisse vous faire perdre.<br>Si vous avez recus un message, inutile de suivre ce lien.';
-$discord_link_mp = "https://discord.com/oauth2/authorize?client_id=1060667414225895474";
-
-$link = '/';
-$button = 'Retour à l\'accueil';
-
-include 'result.html';
+header("Location: /account/");

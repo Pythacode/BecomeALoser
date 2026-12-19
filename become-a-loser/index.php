@@ -13,6 +13,20 @@ if (isset($_SESSION['id'])) {
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "GET") {
+
+    $callbackUrl = "https://" . $_SERVER['HTTP_HOST'] . "/become-a-loser/discord-callback.php";
+    $_SESSION['discord_state'] = bin2hex(random_bytes(16));
+    $state = $_SESSION['discord_state'];
+
+    $discordOAuthUrl = "https://discord.com/oauth2/authorize" .
+        "?client_id=1060667414225895474" .
+        "&redirect_uri=" . urlencode($callbackUrl) .
+        "&response_type=code" .
+        "&scope=identify+email+applications.commands" .
+        "&integration_type=1" .
+        "&prompt=consent" .
+        "&state=$state";
+
     include 'index.html';
 }
 
@@ -24,24 +38,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = $_POST['username'];
     $method = $_POST['method'];
 
-    if ($method == 'discord') {
-        $username = '';
-    }
-
     // Vérifier si le nom existe déjà
     $stmt = $conn->prepare("SELECT id FROM users WHERE username = ?");
     $stmt->bind_param("s", $username);
     $stmt->execute();
     $stmt->store_result();
 
-    if ($stmt->num_rows > 0 & $method != 'discord') {
+    if ($stmt->num_rows > 0) {
         fatal_error("Ce nom d'utilisateur est déjà pris.");
     }
 
     $freeID = $_POST['freeID'];
 
     if ($method === 'free') {
-
         // Vérifier si la clé d'API existe déjà
         $stmt = $conn->prepare("SELECT id FROM users WHERE freeID = ?");
         $stmt->bind_param("s", $freeID);
@@ -88,22 +97,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $button = 'Finaliser mon inscription';
 
         include 'result.html';
-
-    } elseif ($method == 'discord') {
-
-        $username = $_GET['username'] ?? '';
-        $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? "https" : "http";
-        $domain = $protocol . "://" . $_SERVER['HTTP_HOST'];
-
-        $discordOAuthUrl = "https://discord.com/oauth2/authorize" .
-            "?client_id=1060667414225895474" .
-            "&redirect_uri=https://lostme.nathanaelle.org/become-a-loser/discord-calback.php" .
-            "&response_type=code" .
-            "&scope=identify+email" .
-            "&state=$lastId";
-
-        header("Location: $discordOAuthUrl");
-        exit;
 
     }
 }

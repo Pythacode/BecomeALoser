@@ -48,7 +48,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 } else {
     $_SESSION['discord_state'] = bin2hex(random_bytes(16));
     $state = $_SESSION['discord_state'];
-    $redirectUri = urlencode("https://lostme.nathanaelle.org/login/discord-callback.php");
+    $redirectUri = urlencode("https://" . $_SERVER['HTTP_HOST'] . "/login/discord-callback.php");
     $scopes = urlencode("identify");
     $discordUri = "https://discord.com/oauth2/authorize?client_id=" . $clientId . "&redirect_uri=" . $redirectUri . "&response_type=code&scope=" . $scopes . "&state=" . $state;
     $error = '';
