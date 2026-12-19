@@ -61,7 +61,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
             <link rel="stylesheet" href="/res/css/index.css" type="text/css" />
             <link rel="stylesheet" href="/res/css/login.css" type="text/css" />
-            <title>LostMe API</title>
+            <title>Connection - LostMe</title>
+            <meta name="description" content="Connectez-vous à LostMe pour generer une clé API et voir accés à vos informtions personnelles.">
+            <link rel="canonical" href="https://lostme.nathanaelle.org/login">
         </head>
         <body>
         <?php include $_SERVER['DOCUMENT_ROOT'] . "/res/php/nav.php"; ?>
