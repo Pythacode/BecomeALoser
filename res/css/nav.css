@@ -33,9 +33,12 @@ nav {
 
         &:not(.here):hover::after,
         &:not(.here):focus-visible::after {
-            outline: none;
             width: 100%;
             left: 0;
+        }
+
+        &:focus-visible {
+            outline: none;
         }
     }
     
