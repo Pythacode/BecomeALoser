@@ -1,7 +1,8 @@
 :root {
-    --background-color : #38363F;
-    --background-color-secondary : #434148;
-    --foreground : #3d3c3f;
+    --background-color: #38363F;
+    --background-color-secondary: #434148;
+    --foreground: #3d3c3f;
+    --purple: #7400ff;
 }
 
 @font-face {

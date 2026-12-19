@@ -61,7 +61,7 @@ div.nav {
 #section::before {
     content: "";
     height: 20px;
-    background-color: #7400ff;
+    background-color: var(--purple);
     width: 5px;
     position: absolute;
     top: calc(
@@ -188,7 +188,7 @@ hr {
     }
 
     & div.progressBar {
-        background-color: #7400ff;
+        background-color: var(--purple);
         height: 2px;
         width: 100%;
         position: absolute;
