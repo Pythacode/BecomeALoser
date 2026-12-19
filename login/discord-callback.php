@@ -14,17 +14,12 @@ if (!isset($_GET["code"])) {
 
 $code = $_GET["code"];
 
-if (!$token) {
-    error_log("OAuth Discord - HTTP " . $httpCode . " | curl: " . $curlError . " | body: " . $response);
-    die("Erreur OAuth: Impossible de récupérer le token.");
-}
-
 $data = [
     "client_id" => $clientId,
     "client_secret" => $clientSecret,
     "grant_type" => "authorization_code",
     "code" => $code,
-    "redirect_uri" => $redirectUri
+    "redirect_uri" => "https://lostme.nathanaelle.org/login/discord-callback.php"
 ];
 
 $ch = curl_init("https://discord.com/api/oauth2/token");
@@ -40,6 +35,7 @@ $tokenData = json_decode($response, true);
 $token = $tokenData['access_token'] ?? null;
 
 if (!$token) {
+    error_log("OAuth Discord - HTTP " . $httpCode . " | curl: " . $curlError . " | body: " . $response);
     die("Erreur OAuth: Impossible de récupérer le token.");
 }
 
