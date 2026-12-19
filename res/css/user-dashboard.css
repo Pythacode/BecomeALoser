@@ -47,6 +47,10 @@ div.nav {
         & a {
             text-decoration: none;
         }
+
+        & a:focus-visible {
+            outline: none;
+        }
     }
 
     & div.sep {
