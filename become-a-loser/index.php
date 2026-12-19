@@ -22,7 +22,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Récupérer le nom d'utilisateur depuis le formulaire
     $username = $_POST['username'];
-    $method = $_POST['method'] ?? 'Bidule';
+    $method = $_POST['method'];
+
+    if ($method == 'discord') {
+        $username = '';
+    }
 
     // Vérifier si le nom existe déjà
     $stmt = $conn->prepare("SELECT id FROM users WHERE username = ?");
