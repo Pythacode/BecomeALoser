@@ -71,7 +71,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $stmt->bind_param("sssiisss", $username, $password, $_POST['mail'], $confirmed, $confirmCode, $freeID, $_POST['APIkey'], $method);
 
     $stmt->execute();
-    $lastId = $conn->insert_id;
     $stmt->close();
     $conn->commit();
 

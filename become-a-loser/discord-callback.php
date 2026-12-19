@@ -92,6 +92,8 @@ $stmt = $conn->prepare("INSERT INTO `users` (`username`, `email`, `method`, `dis
 $stmt->bind_param("ssii", $username, $email, $discordId, $channelId);
 $stmt->execute();
 
+$lastId = $conn->insert_id;
+
 $stmt->close();
 $conn->close();
 
@@ -115,5 +117,13 @@ curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 $response = curl_exec($ch);
 $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 curl_close($ch);
+
+session_regenerate_id(true);
+$_SESSION['id'] = $lastId;
+$_SESSION['mail'] = $email;
+$_SESSION['username'] = $username;
+$_SESSION['method'] = 'discord';
+$_SESSION['umami_consent'] = true;
+$_SESSION['is_admin'] = false;
 
 header("Location: /account/");

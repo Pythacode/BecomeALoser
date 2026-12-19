@@ -27,6 +27,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION['id'] = $user["id"];
             $_SESSION['mail'] = $user["email"];
             $_SESSION['username'] = $user["username"];
+            $_SESSION['is_admin'] = $user["is_admin"];
             $_SESSION['method'] = $user["method"];
             $_SESSION['umami_consent'] = $user["umami_consent"];
 
