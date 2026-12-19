@@ -70,6 +70,7 @@ if ($user) {
     $_SESSION['username'] = $user["username"];
     $_SESSION['method'] = $user["method"];
     $_SESSION['umami_consent'] = $user["umami_consent"];
+    header('Location: /account/');
 } else {
     header('Location: /become-a-looser/');
 }
