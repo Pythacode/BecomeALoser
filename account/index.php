@@ -14,6 +14,7 @@ if (isset($_SESSION['id'])) {
         <script src="/res/js/account.js" defer></script>
         <script src="/res/js/api.js" defer></script>
         <script src="/res/js/updateUserData.js" defer></script>
+        <?php if ($_SESSION['is_admin']) { ?> <script src="/res/js/migrations.js" defer></script> <?php }?>
         <title>Compte - LostMe</title>
     </head>
     <body>
@@ -28,6 +29,12 @@ if (isset($_SESSION['id'])) {
                     <li onclick="setContent('personal-info')" tabindex="0">Mes information personelles</li>
                     <li onclick="setContent('security')" tabindex="0">Sécurité</li>
                     <li onclick="setContent('api')" tabindex="0">Clé API</li>
+                    <?php if ($_SESSION['is_admin']) {
+                        ?>
+                       <li onclick="setContent('migrations')" tabindex="0">Migrations</li>
+                        <?php
+                    }
+                    ?>
                 </ul>
                 <div class="sep"></div>
                 <ul>
@@ -73,6 +80,15 @@ if (isset($_SESSION['id'])) {
                     <a class="button" id="new-api-key-button">Generer une nouvelle clé API</a>
                     <code id="api-key" style="display:none;"></code>
                 </div>
+                <?php if ($_SESSION['is_admin']) {
+                    ?>
+                    <div id="migrations">
+                        <input type="button" value="Lancer les migrations" id="migrations-button" onclick="migrate()">
+                        <code id="code-migrations"></code>
+                    </div>
+                    <?php
+                }
+                ?>
             </div>
         </main>
         <div id="notifs"></div>

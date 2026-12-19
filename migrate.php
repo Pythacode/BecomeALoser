@@ -1,6 +1,20 @@
-#!/usr/bin/env php
 <?php
-require 'config.php';
+require_once 'config.php';
+
+if (!isset($_SESSION['id'])) {
+    http_response_code(401);
+    exit;
+}
+
+header('Content-Type: text/event-stream');
+header('Cache-Control: no-cache');
+while (ob_get_level()) ob_end_flush();
+
+function send(string $msg): void {
+    echo "data: $msg\n\n";
+    flush();
+    ob_flush();
+}
 
 $migrationsDir = __DIR__ . '/migrations';
 $applied = $conn->query("SELECT name FROM migrations")->fetch_all(MYSQLI_ASSOC);
@@ -11,16 +25,31 @@ sort($files);
 
 foreach ($files as $file) {
     $name = basename($file);
-    if (in_array($name, $applied)) continue;
 
-    $sql = file_get_contents($file);
-    if ($conn->multi_query($sql)) {
-        $conn->query("INSERT INTO migrations (name) VALUES ('$name')");
-        echo "[V] $name\n";
-    } else {
-        echo "[X] $name : " . $conn->error . "\n";
-        exit(1);
+    if (in_array($name, $applied)) {
+        send("[PASS] $name");
+        continue;
+    }
+
+    $sql = trim(file_get_contents($file));
+    $statements = array_filter(array_map('trim', explode(';', $sql)));
+
+    try {
+        foreach ($statements as $stmt_sql) {
+            if (!$conn->query($stmt_sql)) {
+                throw new Exception($conn->error);
+            }
+        }
+
+        $insert = $conn->prepare("INSERT INTO migrations (name) VALUES (?)");
+        $insert->bind_param("s", $name);
+        $insert->execute();
+
+        send("[SUCCESS] $name");
+    } catch (Exception $e) {
+        send("[ERROR] $name => " . $e->getMessage());
+        break;
     }
 }
-echo "Terminé.\n";
-?>
+
+send("TERMINATED");
