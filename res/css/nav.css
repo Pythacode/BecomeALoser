@@ -31,7 +31,9 @@ nav {
             transition-duration: .5s;
         }
 
-        &:not(.here):hover::after {
+        &:not(.here):hover::after,
+        &:not(.here):focus-visible::after {
+            outline: none;
             width: 100%;
             left: 0;
         }
