@@ -14,6 +14,11 @@ if (!isset($_GET["code"])) {
 
 $code = $_GET["code"];
 
+if (!$token) {
+    error_log("OAuth Discord - HTTP " . $httpCode . " | curl: " . $curlError . " | body: " . $response);
+    die("Erreur OAuth: Impossible de récupérer le token.");
+}
+
 $data = [
     "client_id" => $clientId,
     "client_secret" => $clientSecret,
