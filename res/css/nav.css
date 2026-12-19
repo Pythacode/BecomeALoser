@@ -18,6 +18,23 @@ nav {
         text-align: center;
         display: flex;
         align-items: center;
+        position: relative;
+
+        &:not(.here)::after {
+            content: "";
+            height: 1.5px;
+            width: 0%;
+            background-color: white;
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transition-duration: .5s;
+        }
+
+        &:not(.here):hover::after {
+            width: 100%;
+            left: 0;
+        }
     }
     
     & a.here {
