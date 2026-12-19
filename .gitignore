@@ -6,3 +6,5 @@ vendor/
 # Ignore tous les fichiers/dossiers commençant par un point (Infomaniak config)
 .*
 !.gitignore
+!.htaccess
+!.user.ini

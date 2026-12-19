@@ -1,7 +1,9 @@
 <?php
 require_once 'config.php';
 
-if (!isset($_SESSION['id'])) {
+header('X-Accel-Buffering: no');
+
+if (!isset($_SESSION['id']) || !$_SESSION['is_admin']) {
     http_response_code(401);
     exit;
 }
